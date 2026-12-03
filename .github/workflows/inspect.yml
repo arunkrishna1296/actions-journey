@@ -1,20 +1,14 @@
 name: inspect
-
-on:
-  push:
-
+on: push
 jobs:
-  inspecttest:
+  inspect:
     runs-on: ubuntu-latest
-   
-   steps:
-     - name: checkout
-       uses: actions/checkout@v4
-     - name: kernel
-       run: |
-         uname -a
-         ls -al
-      - name: git name
-        run: git ls-files | wc -l
-
-
+    steps:
+      - name: Check out the repository
+        uses: actions/checkout@v4
+      - name: Show runner details
+        run: |
+          uname -a
+          ls -la
+      - name: Count files in the repository
+        run: find . -type f | wc -l
