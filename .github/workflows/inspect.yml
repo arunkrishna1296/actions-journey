@@ -1,0 +1,20 @@
+name: inspect
+
+on:
+  push:
+
+jobs:
+  inspecttest:
+    runs-on: ubuntu-latest
+   
+   steps:
+     - name: checkout
+       uses: actions/checkout@v4
+     - name: kernel
+       run: |
+         uname -a
+         ls -al
+      - name: git ls
+        run: git ls-files | wc -l
+
+
