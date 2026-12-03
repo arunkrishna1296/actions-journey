@@ -1,11 +1,8 @@
-name: workflow
-
-on:
-  push:
-
+name: hello
+on: push
 jobs:
-  test:
+  greet:
     runs-on: ubuntu-latest
     steps:
-      - name: greetings
-        run: echo "hello"
+      - name: Say hello
+        run: echo "Hello from GitHub Actions"
