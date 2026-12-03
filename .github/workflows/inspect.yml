@@ -14,7 +14,7 @@ jobs:
        run: |
          uname -a
          ls -al
-      - name: git ls
+      - name: git name
         run: git ls-files | wc -l
 
 
